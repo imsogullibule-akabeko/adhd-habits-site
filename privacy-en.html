@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — ADHD Habits</title>
+<meta name="description" content="Privacy Policy for the ADHD Habits app." />
+<style>
+  :root {
+    --paper: #f2efe4;
+    --paper-raised: #fbf9f2;
+    --ink: #26271f;
+    --ink-soft: #5b5c4f;
+    --moss: #4c6b54;
+    --moss-deep: #2e4a34;
+    --moss-tint: #dfe8de;
+    --clay: #a8461f;
+    --line: rgba(38, 39, 31, 0.14);
+    --font-display: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Avenir Next Rounded", system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1c1d16; --paper-raised: #24261d; --ink: #ece7d8; --ink-soft: #b8b4a2;
+      --moss: #8fb397; --moss-deep: #cfe3d2; --moss-tint: #2a362c; --clay: #e08e5f;
+      --line: rgba(236, 231, 216, 0.16); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1c1d16; --paper-raised: #24261d; --ink: #ece7d8; --ink-soft: #b8b4a2;
+    --moss: #8fb397; --moss-deep: #cfe3d2; --moss-tint: #2a362c; --clay: #e08e5f;
+    --line: rgba(236, 231, 216, 0.16); color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --paper: #f2efe4; --paper-raised: #fbf9f2; --ink: #26271f; --ink-soft: #5b5c4f;
+    --moss: #4c6b54; --moss-deep: #2e4a34; --moss-tint: #dfe8de; --clay: #a8461f;
+    --line: rgba(38, 39, 31, 0.14); color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.65; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--moss-deep); }
+  .back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; text-decoration: none; color: var(--ink-soft); margin-bottom: 28px; }
+  .back:hover { color: var(--ink); }
+  h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 6px; text-wrap: balance; }
+  .updated { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 28px; }
+  .note {
+    background: var(--moss-tint);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin: 40px 0 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p, li { max-width: 68ch; }
+  ul { padding-left: 1.2em; }
+  li { margin-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-display); font-weight: 600; }
+  .tablewrap { overflow-x: auto; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; ADHD Habits</a>
+  <h1>Privacy Policy — ADHD Habits</h1>
+  <p class="updated">Last updated: August 20, 2026</p>
+
+  <p class="note"><strong>Note on this document:</strong> This is a draft prepared to describe the app's actual data handling as accurately as possible. It is not a substitute for review by a qualified lawyer, and should be reviewed before publication — in particular the international transfer and supervisory authority sections, which depend on where you are established and how you operate.</p>
+
+  <h2>1. Who is responsible for your data (controller)</h2>
+  <p>ADHD Habits ("the App") is developed by:</p>
+  <ul>
+    <li><strong>Name:</strong> Oka</li>
+    <li><strong>Contact:</strong> <a href="mailto:imsogullibule@gmail.com">imsogullibule@gmail.com</a></li>
+  </ul>
+  <p>For any question about this policy or your data, contact the address above.</p>
+
+  <h2>2. Summary</h2>
+  <p>ADHD Habits is designed so that almost nothing about you or your habits ever leaves your device. All habit data you enter (titles, steps, frequency, completion history) is stored <strong>only in a local database on your device</strong>. The App does not have a server, does not use analytics or advertising SDKs, and does not ask you to create an account.</p>
+  <p>The only data that leaves your device is what Google Play itself needs to process an optional one-time in-app purchase ("Premium unlock") — described in section 4.</p>
+
+  <h2>3. What data the App stores, and where</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Data</th><th>Purpose</th><th>Where it is stored</th></tr>
+      <tr><td>Habit titles, steps, frequency settings</td><td>Core app functionality — this is the content you create</td><td>Locally on your device (Room/SQLite database), never transmitted to us</td></tr>
+      <tr><td>Daily completion records</td><td>To show your weekly progress</td><td>Locally on your device, never transmitted to us</td></tr>
+      <tr><td>Selected app language</td><td>To remember your language choice</td><td>Locally on your device (DataStore preferences)</td></tr>
+      <tr><td>Premium unlock status</td><td>To remember whether you purchased Premium</td><td>Locally on your device, synced with Google Play's purchase records (see section 4)</td></tr>
+    </table>
+  </div>
+  <p>We (the controller named above) never receive, see, or store this data on any server we operate, because no such server exists. If you contact us by email, we will of course see the content of that email and your email address for as long as needed to respond to you.</p>
+
+  <h2>4. Google Play Billing (in-app purchase)</h2>
+  <p>If you choose to buy the optional "Premium unlock", the purchase is processed by <strong>Google Play Billing</strong>. Google LLC (or Google Ireland Limited for users in the EEA/UK) acts as an <strong>independent controller</strong> for the payment and purchase data involved (e.g. your Google account identifier, payment method details, purchase history) — we do not receive your payment details, and we only receive confirmation that a purchase for a given product was made. This processing is governed by Google's own privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+  <p>Google Play Store itself also necessarily processes some data (such as your device identifiers and install information) to deliver and update the App on your device; this is also governed by Google's privacy policy and is outside our control.</p>
+
+  <h2>5. Android automatic backup</h2>
+  <p>The App enables Android's standard <strong>Auto Backup</strong> feature. If enabled on your device (this is a device/Google Account setting, not something we configure), Android may back up the App's local data to <strong>your own Google Account's private storage</strong>. We cannot access this backup — it is encrypted and tied to your Google Account. You can disable Auto Backup at any time in your device's system settings.</p>
+
+  <h2>6. Legal basis for processing (GDPR Art. 6)</h2>
+  <p>Because habit data is stored exclusively on your device and never reaches us, in most cases we are not "processing personal data" as a controller in the GDPR sense for that data at all — your device is entirely under your control. To the extent any processing by us occurs (e.g., handling an email you send us, or the purchase-confirmation data described in section 4), our legal basis is:</p>
+  <ul>
+    <li><strong>Art. 6(1)(b) GDPR</strong> — necessary to provide the service you requested (e.g. fulfilling your Premium purchase), and</li>
+    <li><strong>Art. 6(1)(f) GDPR</strong> — our legitimate interest in responding to your inquiries.</li>
+  </ul>
+
+  <h2>7. How long we keep data</h2>
+  <ul>
+    <li><strong>Habit data:</strong> stays on your device for as long as you keep the App installed, or until you delete individual habits in the App. Uninstalling the App deletes this data (unless a device backup restores it later, per section 5).</li>
+    <li><strong>Emails you send us:</strong> kept only as long as necessary to handle your inquiry, then deleted.</li>
+  </ul>
+
+  <h2>8. International data transfers</h2>
+  <p>We do not transfer your data internationally, because we do not receive it. Google's processing described in sections 4–5 may involve transfers outside the EEA, UK, or Switzerland to the United States or other countries; Google represents that such transfers are covered by appropriate safeguards (including the EU-U.S. Data Privacy Framework and/or Standard Contractual Clauses) — see Google's privacy policy for details.</p>
+
+  <h2>9. Your rights</h2>
+  <p>Because your habit data lives only on your device, you already have full and direct control over it: you can view, edit, or delete any habit at any time within the App, and uninstalling the App removes all of it from your device.</p>
+  <p>For anything we might hold about you (e.g. an email you sent us, or purchase confirmation data), you have the right, under the GDPR (and equivalent UK GDPR / Swiss FADP provisions — see section 11), to:</p>
+  <ul>
+    <li><strong>Access</strong> the data we hold about you</li>
+    <li><strong>Rectify</strong> inaccurate data</li>
+    <li><strong>Erase</strong> your data ("right to be forgotten")</li>
+    <li><strong>Restrict</strong> or <strong>object to</strong> our processing</li>
+    <li><strong>Data portability</strong> for data you provided to us</li>
+    <li><strong>Lodge a complaint</strong> with a supervisory authority (see section 11)</li>
+  </ul>
+  <p>To exercise any of these rights, email us at <a href="mailto:imsogullibule@gmail.com">imsogullibule@gmail.com</a>.</p>
+
+  <h2>10. Children's privacy</h2>
+  <p>The App is not directed at, and we do not knowingly collect data from, children under 16. If you believe a child has provided us data (for example, by emailing us), please contact us so we can delete it.</p>
+
+  <h2>11. Notice for users in the United Kingdom and Switzerland</h2>
+  <ul>
+    <li><strong>United Kingdom:</strong> This policy is also intended to satisfy the UK GDPR (the EU GDPR as retained in UK law) and the Data Protection Act 2018. The relevant supervisory authority is the <strong>Information Commissioner's Office (ICO)</strong>, <a href="https://ico.org.uk">ico.org.uk</a>.</li>
+    <li><strong>Switzerland:</strong> This policy is also intended to satisfy the Swiss Federal Act on Data Protection (FADP). The relevant supervisory authority is the <strong>Federal Data Protection and Information Commissioner (FDPIC)</strong>, <a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>.</li>
+  </ul>
+
+  <h2>12. Changes to this policy</h2>
+  <p>If we change this policy, we will update the "Last updated" date above and, for material changes, note them in the App's release notes.</p>
+
+  <h2>13. Contact</h2>
+  <p>Oka — <a href="mailto:imsogullibule@gmail.com">imsogullibule@gmail.com</a></p>
+
+  <footer>
+    <a href="privacy-de.html">Deutsch</a> · <a href="privacy-fr.html">Français</a> · <a href="index.html">ADHD Habits home</a>
+  </footer>
+</div>
+</body>
+</html>

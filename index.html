@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ADHD Habits — small steps, actually kept</title>
+<meta name="description" content="ADHD Habits turns a habit you keep meaning to start into steps small enough to actually finish today." />
+<style>
+  :root {
+    --paper: #f2efe4;
+    --paper-raised: #fbf9f2;
+    --ink: #26271f;
+    --ink-soft: #5b5c4f;
+    --moss: #4c6b54;
+    --moss-deep: #2e4a34;
+    --moss-tint: #dfe8de;
+    --clay: #a8461f;
+    --clay-tint: #f0ddcb;
+    --line: rgba(38, 39, 31, 0.14);
+    --shadow: rgba(38, 39, 31, 0.16);
+
+    --font-display: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Avenir Next Rounded", system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1c1d16;
+      --paper-raised: #24261d;
+      --ink: #ece7d8;
+      --ink-soft: #b8b4a2;
+      --moss: #8fb397;
+      --moss-deep: #cfe3d2;
+      --moss-tint: #2a362c;
+      --clay: #e08e5f;
+      --clay-tint: #3a2a20;
+      --line: rgba(236, 231, 216, 0.16);
+      --shadow: rgba(0, 0, 0, 0.4);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #1c1d16;
+    --paper-raised: #24261d;
+    --ink: #ece7d8;
+    --ink-soft: #b8b4a2;
+    --moss: #8fb397;
+    --moss-deep: #cfe3d2;
+    --moss-tint: #2a362c;
+    --clay: #e08e5f;
+    --clay-tint: #3a2a20;
+    --line: rgba(236, 231, 216, 0.16);
+    --shadow: rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --paper: #f2efe4;
+    --paper-raised: #fbf9f2;
+    --ink: #26271f;
+    --ink-soft: #5b5c4f;
+    --moss: #4c6b54;
+    --moss-deep: #2e4a34;
+    --moss-tint: #dfe8de;
+    --clay: #a8461f;
+    --clay-tint: #f0ddcb;
+    --line: rgba(38, 39, 31, 0.14);
+    --shadow: rgba(38, 39, 31, 0.16);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  /* Any element that also sets its own `display` (e.g. .trail-items, .reasons
+     use display:grid) would otherwise silently ignore the `hidden` attribute,
+     since author display rules win over the user-agent's [hidden] rule. */
+  [hidden] { display: none !important; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { overflow-x: hidden; }
+
+  a { color: var(--moss-deep); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header.site { padding: 22px 0 0; }
+  .site-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--clay);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .brand-mark svg { width: 16px; height: 16px; }
+
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .lang-switch button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    padding: 6px 8px;
+    border-radius: 7px;
+  }
+  .lang-switch button[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--line);
+    font-weight: 600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 56px 0 40px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--moss-deep);
+    margin: 0 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--clay);
+    display: inline-block;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .hero p.lede {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 28px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--clay);
+    color: #fff8f2;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 13px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 6px 0 0 color-mix(in srgb, var(--clay) 60%, black 18%);
+    transition: transform 0.15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 0 color-mix(in srgb, var(--clay) 60%, black 18%); }
+  .cta-note {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    max-width: 30ch;
+    margin: 0;
+  }
+
+  /* ---------- Demo card ---------- */
+  .demo-stage { display: flex; justify-content: center; }
+  .demo-card {
+    width: min(300px, 100%);
+    background: var(--paper-raised);
+    border-radius: 22px;
+    padding: 20px 20px 22px;
+    box-shadow: 0 20px 40px -18px var(--shadow), 0 0 0 1px var(--line);
+    transform: rotate(-2.2deg);
+  }
+  .demo-card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 0 14px;
+  }
+  .demo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 0.96rem;
+  }
+  .demo-row + .demo-row { border-top: 1px solid var(--line); }
+  .demo-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--moss);
+    flex: none;
+    display: grid;
+    place-items: center;
+  }
+  .demo-check.checked { background: var(--moss); border-color: var(--moss); }
+  .demo-check svg { width: 13px; height: 13px; opacity: 0; }
+  .demo-check.checked svg { opacity: 1; }
+  .demo-row.done span:last-child { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--line); }
+
+  .demo-week {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .demo-week-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .demo-dots { display: flex; gap: 6px; }
+  .demo-dots span { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .demo-dots span.on { background: var(--moss); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-check.checked svg.pop { animation: pop 2.6s ease-in-out infinite; }
+  }
+  @keyframes pop {
+    0%, 70%, 100% { transform: scale(1); }
+    78% { transform: scale(1.35); }
+    86% { transform: scale(1); }
+  }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 64px 0; }
+  .section-head { max-width: 60ch; margin-bottom: 44px; }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  /* ---------- Trail (how it works) ---------- */
+  .trail-items { display: grid; gap: 30px; }
+  .trail-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .trail-item:nth-child(even) { margin-left: clamp(0px, 8vw, 96px); }
+  .trail-item:nth-child(odd) { margin-right: clamp(0px, 8vw, 96px); }
+  .trail-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--paper-raised);
+    box-shadow: 0 10px 22px -12px var(--shadow), 0 0 0 1px var(--line);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--moss-deep);
+    flex: none;
+  }
+  .trail-card {
+    background: var(--paper-raised);
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .trail-card h3 { font-family: var(--font-display); margin: 0 0 6px; font-size: 1.12rem; }
+  .trail-card p { margin: 0; color: var(--ink-soft); }
+
+  /* ---------- Reasons ---------- */
+  .reasons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .reasons li {
+    background: var(--paper-raised);
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .reasons li .glyph { font-family: var(--font-display); color: var(--clay); font-weight: 700; flex: none; }
+
+  /* ---------- Honest note ---------- */
+  .honest { background: var(--moss-tint); border-radius: 18px; padding: 28px 30px; }
+  .honest h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 10px; }
+  .honest p { margin: 0; color: var(--ink-soft); max-width: 66ch; }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 30px 0 44px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer.site .links { display: flex; gap: 16px; flex-wrap: wrap; }
+  footer.site a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line); }
+
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .demo-stage { order: -1; }
+    .demo-card { transform: rotate(-1.2deg); }
+    .trail-item, .trail-item:nth-child(even), .trail-item:nth-child(odd) { margin: 0; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <header class="site">
+      <div class="site-header-row">
+        <div class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 12.5 L9.5 18 L20 5" stroke="#fff8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>ADHD Habits</span>
+        </div>
+        <nav class="lang-switch" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="de" aria-pressed="false">DE</button>
+          <button type="button" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div>
+        <div data-i18n="en">
+          <p class="eyebrow">Coming soon</p>
+          <h1>The habit app for brains that need it broken down.</h1>
+          <p class="lede">ADHD Habits turns a habit you keep meaning to start into steps small enough to actually finish today — with a weekly view that shows what you did, not what you missed.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="mailto:imsogullibule@gmail.com?subject=Notify%20me%20when%20ADHD%20Habits%20launches">Get notified at launch</a>
+            <p class="cta-note">Free to use. A simple one-time purchase supports future updates — no subscription, ever.</p>
+          </div>
+        </div>
+        <div data-i18n="de" hidden>
+          <p class="eyebrow">Demnächst verfügbar</p>
+          <h1>Die Gewohnheiten-App für Köpfe, die es in kleinen Schritten brauchen.</h1>
+          <p class="lede">ADHD Habits macht aus einer Gewohnheit, die Sie schon lange starten wollen, Schritte, die klein genug sind, um sie heute wirklich zu schaffen — mit einer Wochenübersicht, die zeigt, was Sie geschafft haben, nicht was Ihnen entgangen ist.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="mailto:imsogullibule@gmail.com?subject=Benachrichtigung%20zum%20Start%20von%20ADHD%20Habits">Beim Start benachrichtigen lassen</a>
+            <p class="cta-note">Kostenlos nutzbar. Ein einmaliger, fairer Kauf unterstützt zukünftige Updates — kein Abo, nie.</p>
+          </div>
+        </div>
+        <div data-i18n="fr" hidden>
+          <p class="eyebrow">Bientôt disponible</p>
+          <h1>L'appli d'habitudes pour les cerveaux qui ont besoin d'étapes.</h1>
+          <p class="lede">ADHD Habits transforme une habitude que vous voulez commencer depuis longtemps en étapes assez petites pour vraiment l'accomplir aujourd'hui — avec une vue hebdomadaire qui montre ce que vous avez fait, pas ce qui vous a échappé.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="mailto:imsogullibule@gmail.com?subject=Me%20pr%C3%A9venir%20du%20lancement%20d%27ADHD%20Habits">Être prévenu·e au lancement</a>
+            <p class="cta-note">Gratuite à essayer. Un achat unique et honnête soutient les futures mises à jour — sans abonnement, jamais.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-stage" aria-hidden="true">
+        <div class="demo-card">
+          <div data-i18n="en">
+            <p class="demo-card-title">Today</p>
+            <div class="demo-row done"><span class="demo-check checked"><svg class="pop" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L9.5 18 L20 5" stroke="#fff8f2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Drink water</span></div>
+            <div class="demo-row"><span class="demo-check"></span><span>Stretch for 2 minutes</span></div>
+            <div class="demo-row"><span class="demo-check"></span><span>Reply to that one email</span></div>
+            <div class="demo-week"><span class="demo-week-label">This week</span><span class="demo-dots"><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span></span><span></span><span></span></span></div>
+          </div>
+          <div data-i18n="de" hidden>
+            <p class="demo-card-title">Heute</p>
+            <div class="demo-row done"><span class="demo-check checked"><svg class="pop" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L9.5 18 L20 5" stroke="#fff8f2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Wasser trinken</span></div>
+            <div class="demo-row"><span class="demo-check"></span><span>2 Minuten dehnen</span></div>
+            <div class="demo-row"><span class="demo-check"></span><span>Diese eine E-Mail beantworten</span></div>
+            <div class="demo-week"><span class="demo-week-label">Diese Woche</span><span class="demo-dots"><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span></span><span></span><span></span></span></div>
+          </div>
+          <div data-i18n="fr" hidden>
+            <p class="demo-card-title">Aujourd'hui</p>
+            <div class="demo-row done"><span class="demo-check checked"><svg class="pop" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L9.5 18 L20 5" stroke="#fff8f2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Boire de l'eau</span></div>
+            <div class="demo-row"><span class="demo-check"></span><span>S'étirer 2 minutes</span></div>
+            <div class="demo-row"><span class="demo-check"></span><span>Répondre à ce fameux e-mail</span></div>
+            <div class="demo-week"><span class="demo-week-label">Cette semaine</span><span class="demo-dots"><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span></span><span></span><span></span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS (trail) ================= -->
+    <section>
+      <div class="section-head">
+        <div data-i18n="en">
+          <p class="eyebrow">How it works</p>
+          <h2>Three small steps, not one big ask.</h2>
+        </div>
+        <div data-i18n="de" hidden>
+          <p class="eyebrow">So funktioniert's</p>
+          <h2>Drei kleine Schritte statt einer großen Hürde.</h2>
+        </div>
+        <div data-i18n="fr" hidden>
+          <p class="eyebrow">Comment ça marche</p>
+          <h2>Trois petites étapes, pas un grand saut.</h2>
+        </div>
+      </div>
+
+      <div class="trail-items" data-i18n="en">
+        <div class="trail-item"><span class="trail-num">1</span><div class="trail-card"><h3>Break it down</h3><p>Turn "clean the kitchen" into steps small enough that starting doesn't feel like a wall.</p></div></div>
+        <div class="trail-item"><span class="trail-num">2</span><div class="trail-card"><h3>One tap, done</h3><p>Check off today's habit right from the top of your list. No forms, no friction.</p></div></div>
+        <div class="trail-item"><span class="trail-num">3</span><div class="trail-card"><h3>A week you can see</h3><p>Seven dots, not a streak to protect. Miss a day, and tomorrow still counts.</p></div></div>
+        <div class="trail-item"><span class="trail-num">4</span><div class="trail-card"><h3>Whenever works</h3><p>Daily, a few times a week, or just whenever you can — you choose the rhythm.</p></div></div>
+      </div>
+      <div class="trail-items" data-i18n="de" hidden>
+        <div class="trail-item"><span class="trail-num">1</span><div class="trail-card"><h3>In Schritte zerlegen</h3><p>Aus „Küche aufräumen" werden Schritte, die so klein sind, dass der Anfang nicht wie eine Wand wirkt.</p></div></div>
+        <div class="trail-item"><span class="trail-num">2</span><div class="trail-card"><h3>Ein Tipp, erledigt</h3><p>Haken Sie die heutige Gewohnheit direkt oben in Ihrer Liste ab. Keine Formulare, keine Reibung.</p></div></div>
+        <div class="trail-item"><span class="trail-num">3</span><div class="trail-card"><h3>Eine Woche, die Sie sehen</h3><p>Sieben Punkte, keine Serie, die es zu schützen gilt. Ein verpasster Tag zählt der nächste trotzdem.</p></div></div>
+        <div class="trail-item"><span class="trail-num">4</span><div class="trail-card"><h3>Wann immer es passt</h3><p>Täglich, mehrmals pro Woche oder einfach wann immer Sie können — Sie bestimmen den Rhythmus.</p></div></div>
+      </div>
+      <div class="trail-items" data-i18n="fr" hidden>
+        <div class="trail-item"><span class="trail-num">1</span><div class="trail-card"><h3>Décomposer</h3><p>« Ranger la cuisine » devient des étapes assez petites pour que commencer ne ressemble pas à un mur.</p></div></div>
+        <div class="trail-item"><span class="trail-num">2</span><div class="trail-card"><h3>Un geste, c'est fait</h3><p>Cochez l'habitude du jour directement en haut de votre liste. Aucun formulaire, aucune friction.</p></div></div>
+        <div class="trail-item"><span class="trail-num">3</span><div class="trail-card"><h3>Une semaine que vous pouvez voir</h3><p>Sept points, pas une série à protéger. Un jour manqué, et le lendemain compte quand même.</p></div></div>
+        <div class="trail-item"><span class="trail-num">4</span><div class="trail-card"><h3>Quand ça vous arrange</h3><p>Tous les jours, plusieurs fois par semaine, ou quand vous le pouvez — vous choisissez le rythme.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= REASONS ================= -->
+    <section>
+      <div class="section-head">
+        <div data-i18n="en">
+          <p class="eyebrow">Why we built it this way</p>
+          <h2>Boring, on purpose.</h2>
+        </div>
+        <div data-i18n="de" hidden>
+          <p class="eyebrow">Warum wir es so gebaut haben</p>
+          <h2>Bewusst unspektakulär.</h2>
+        </div>
+        <div data-i18n="fr" hidden>
+          <p class="eyebrow">Pourquoi on l'a conçue ainsi</p>
+          <h2>Sobre, volontairement.</h2>
+        </div>
+      </div>
+
+      <ul class="reasons" data-i18n="en">
+        <li><span class="glyph">·</span><span>No account, no ads, no analytics. Your habits stay on your phone.</span></li>
+        <li><span class="glyph">·</span><span>No AI subscription, no gamified streak-shaming. Just the list.</span></li>
+        <li><span class="glyph">·</span><span>Built and tested in English, German, and French from day one.</span></li>
+        <li><span class="glyph">·</span><span>One honest price. No subscription creeping up over time.</span></li>
+      </ul>
+      <ul class="reasons" data-i18n="de" hidden>
+        <li><span class="glyph">·</span><span>Kein Konto, keine Werbung, keine Analyse-Tools. Ihre Gewohnheiten bleiben auf Ihrem Handy.</span></li>
+        <li><span class="glyph">·</span><span>Kein KI-Abo, kein Gamification-Druck durch Serien. Nur die Liste.</span></li>
+        <li><span class="glyph">·</span><span>Von Anfang an auf Englisch, Deutsch und Französisch entwickelt und getestet.</span></li>
+        <li><span class="glyph">·</span><span>Ein fairer Preis. Kein Abo, das mit der Zeit teurer wird.</span></li>
+      </ul>
+      <ul class="reasons" data-i18n="fr" hidden>
+        <li><span class="glyph">·</span><span>Pas de compte, pas de publicité, pas d'outils d'analyse. Vos habitudes restent sur votre téléphone.</span></li>
+        <li><span class="glyph">·</span><span>Pas d'abonnement IA, pas de pression façon gamification. Juste la liste.</span></li>
+        <li><span class="glyph">·</span><span>Conçue et testée en anglais, allemand et français dès le premier jour.</span></li>
+        <li><span class="glyph">·</span><span>Un prix honnête. Pas d'abonnement qui grimpe avec le temps.</span></li>
+      </ul>
+    </section>
+
+    <!-- ================= HONEST NOTE ================= -->
+    <section>
+      <div class="honest" data-i18n="en">
+        <h2>What this app is (and isn't)</h2>
+        <p>ADHD Habits is an organization and habit-building tool — not a medical device, and not a diagnosis, treatment, or therapy for ADHD or any condition. If you're looking for clinical support, please talk to a healthcare professional.</p>
+      </div>
+      <div class="honest" data-i18n="de" hidden>
+        <h2>Was diese App ist (und was nicht)</h2>
+        <p>ADHD Habits ist ein Werkzeug zur Selbstorganisation und zum Aufbau von Gewohnheiten — kein Medizinprodukt und keine Diagnose, Behandlung oder Therapie für ADHS oder eine andere Erkrankung. Bei Bedarf an klinischer Unterstützung wenden Sie sich bitte an eine Ärztin, einen Arzt oder eine Therapeutin bzw. einen Therapeuten.</p>
+      </div>
+      <div class="honest" data-i18n="fr" hidden>
+        <h2>Ce que cette appli est (et n'est pas)</h2>
+        <p>ADHD Habits est un outil d'organisation et de construction d'habitudes — ce n'est ni un dispositif médical, ni un moyen de diagnostiquer, traiter ou soigner le TDAH ou toute autre condition. Pour un accompagnement clinique, veuillez consulter un professionnel de santé.</p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div data-i18n="en">Made by Oka · <a href="mailto:imsogullibule@gmail.com">imsogullibule@gmail.com</a></div>
+      <div data-i18n="de" hidden>Erstellt von Oka · <a href="mailto:imsogullibule@gmail.com">imsogullibule@gmail.com</a></div>
+      <div data-i18n="fr" hidden>Créée par Oka · <a href="mailto:imsogullibule@gmail.com">imsogullibule@gmail.com</a></div>
+
+      <div class="links">
+        <span data-i18n="en"><a href="privacy-en.html">Privacy Policy</a></span>
+        <span data-i18n="de" hidden><a href="privacy-de.html">Datenschutzerklärung</a></span>
+        <span data-i18n="fr" hidden><a href="privacy-fr.html">Politique de confidentialité</a></span>
+        <span>© 2026</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var supported = ["en", "de", "fr"];
+  function pick() {
+    var stored = null;
+    try { stored = localStorage.getItem("adhdhabits-lang"); } catch (e) {}
+    if (stored && supported.indexOf(stored) !== -1) return stored;
+    var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return supported.indexOf(nav) !== -1 ? nav : "en";
+  }
+  function apply(lang) {
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-i18n") !== lang;
+    });
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === lang ? "true" : "false");
+    });
+    document.documentElement.setAttribute("lang", lang);
+    try { localStorage.setItem("adhdhabits-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () { apply(btn.getAttribute("data-lang-btn")); });
+  });
+  apply(pick());
+})();
+</script>
+</body>
+</html>
